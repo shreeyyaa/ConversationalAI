@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets
+data/*
+!data/.gitkeep
+*.csv
+*.jsonl
+*.parquet
+*.arrow
+
+# Models and checkpoints
+outputs/*
+!outputs/.gitkeep
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+wandb/
+runs/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+secrets/
+.huggingface/
+
+# Gradio runtime files
+.gradio/
+
+# Build artifacts (Kaggle upload package)
+kaggle_package/
+*.zip
+
+# Keep the small demo dataset and docs (data/* and *.jsonl above would hide them)
+!data/README.md
+!data/*.example
+!data/train.jsonl
+!data/validation.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

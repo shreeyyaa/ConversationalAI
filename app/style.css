@@ -1,0 +1,161 @@
+/* Conversational AI demo - styling for the Gradio chat UI (Gradio 6.x) */
+
+:root {
+  --ink: #17204f;
+  --muted: #6b73a3;
+  --accent: #5b4be8;
+  --accent-2: #3f6bff;
+}
+
+body, .gradio-container, gradio-app {
+  background: linear-gradient(135deg, #f5f6ff 0%, #eceeff 55%, #f3efff 100%) !important;
+  font-family: "Inter", "Poppins", "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif !important;
+  color: var(--ink);
+}
+.gradio-container { max-width: 1320px !important; margin: 0 auto !important; padding: 16px !important; }
+
+/* ---------- layout ---------- */
+#shell { gap: 22px !important; align-items: flex-start !important; flex-wrap: wrap; }
+#shell > * { background: transparent !important; border: none !important; box-shadow: none !important; }
+#sidebar { flex: 0 0 310px !important; max-width: 340px; min-width: 260px !important; padding: 0 !important; align-self: flex-start; }
+#main { flex: 1 1 520px !important; min-width: 300px !important; gap: 14px !important; }
+
+/* Gradio wraps each HTML block in a container; never let it clip or fix the height of our content. */
+#sidebar .block, #sidebar .html-container, #topbar .block, #topbar .html-container {
+  overflow: visible !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+  padding: 0 !important;
+}
+
+/* ---------- sidebar ---------- */
+.sb {
+  /* natural height (all content in normal flow), but at least one screen tall; overflow only rounds the wave */
+  position: relative; min-height: calc(100vh - 40px); overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 28px 22px 0; color: #fff; border-radius: 30px;
+  background: linear-gradient(170deg, #1d2a96 0%, #2b2fa8 42%, #5a37b8 78%, #7b45c9 100%);
+  box-shadow: 0 14px 40px rgba(60, 60, 170, .28);
+}
+.sb-hero svg { display: block; filter: drop-shadow(0 8px 14px rgba(10, 20, 90, .35)); }
+.sb-title { margin: 8px 0 2px; font-size: 27px; font-weight: 800; letter-spacing: -.3px; color: #fff; }
+.sb-sub { margin: 0; font-size: 15px; color: #dfe4ff; }
+.sb-rule { width: 100%; height: 1px; margin: 18px 0; background: rgba(255, 255, 255, .18); }
+.sb-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 16px;
+  font-weight: 700; font-size: 15px; background: rgba(120, 110, 255, .45); border: 1px solid rgba(255, 255, 255, .18);
+}
+.sb-pill .bolt { color: #ffd54a; }
+.sb-features, .sb-langs-title, .sb-chips { width: 100%; text-align: left; }
+.sb-features h3, .sb-langs-title { margin: 20px 0 10px; font-size: 19px; font-weight: 700; color: #fff; }
+.sb-features ul { list-style: none; margin: 0; padding: 0; }
+.sb-features li { display: flex; align-items: center; gap: 12px; margin: 12px 0; font-size: 16px; color: #f1f3ff; }
+.tick { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2fc77a; flex: none; }
+.sb-langs-title { margin-top: 0; }
+.sb-chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; margin-bottom: 24px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 14px;
+  font-size: 14px; font-weight: 600; color: #fff; background: rgba(10, 16, 80, .55); border: 1px solid rgba(255, 255, 255, .12);
+}
+.chip-on { background: #2f6bff; border-color: transparent; }
+.flag { border-radius: 2px; flex: none; }
+/* Wave + footer sit in normal flow below the chips (pushed to the bottom with margin-top:auto), so they never overlap. */
+.sb-bottom { position: relative; flex: none; align-self: stretch; margin: auto -22px 0; height: 110px; }
+.sb-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sb-foot { position: absolute; left: 0; right: 0; bottom: 18px; font-size: 14px; color: #e6e8ff; }
+.heart { color: #cfa6ff; margin-right: 4px; }
+
+/* ---------- header ---------- */
+#topbar { align-items: flex-start !important; gap: 10px 16px !important; flex-wrap: wrap !important; }
+#topbar > :first-child { flex: 1 1 340px !important; min-width: 0 !important; }
+.hd { display: flex; align-items: center; gap: 16px; padding: 4px 4px 6px; overflow: visible; }
+.hd-wave { font-size: 46px; line-height: 1.1; flex: none; }
+.hd h1 {
+  margin: 0; font-size: clamp(22px, 2.8vw, 34px); font-weight: 800; letter-spacing: -.4px; line-height: 1.25;
+  color: #0f1a4d; overflow: visible; overflow-wrap: anywhere;
+}
+.hd p { margin: 4px 0 0; font-size: clamp(14px, 1.4vw, 18px); line-height: 1.35; color: var(--muted); }
+#status { flex: 0 0 auto !important; min-width: 150px !important; margin-left: auto; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(40, 160, 110, .15);
+}
+.status-ready { color: #14814d; background: #dff7ea; }
+.status-busy { color: #8a5a00; background: #fff1cf; }
+.status-preview { color: #4b3fb8; background: #e8e4ff; box-shadow: 0 4px 14px rgba(91, 75, 232, .15); }
+.status-preview .dot-on { background: #7b6cf0; }
+.status-ready .dot-on { background: #19b36a; }
+.status-busy .dot-on { background: #f0a21b; animation: pulse 1s ease-in-out infinite; }
+.dot-on { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* ---------- chat card ---------- */
+#chat-card {
+  background: #fff !important; border: none !important; border-radius: 26px !important;
+  box-shadow: 0 10px 34px rgba(80, 90, 200, .10) !important; padding: 10px 6px !important; overflow: hidden;
+}
+#chat {
+  --color-accent-soft: #cfe1ff;
+  --border-color-accent-subdued: #cfe1ff;
+  --background-fill-secondary: #e9e4fb;
+  --border-color-primary: #e9e4fb;
+  --shadow-drop: none;
+  --chatbot-text-size: 17px;
+  --body-text-color: #1a2250;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+}
+#chat .message.user, #chat .message.bot, #chat .message.pending {
+  border-radius: 22px !important; padding: 14px 22px !important; line-height: 1.5;
+}
+#chat .message.user { border-bottom-right-radius: 22px !important; }
+#chat .message.bot, #chat .message.pending { border-bottom-left-radius: 22px !important; }
+#chat .avatar-container { width: 46px !important; height: 46px !important; border: none !important; }
+#chat .dots .dot, #chat .dot { background: #a79fdc !important; }
+
+/* ---------- composer ---------- */
+#composer { align-items: stretch !important; gap: 14px !important; flex-wrap: nowrap !important; }
+#composer > * { background: transparent !important; border: none !important; box-shadow: none !important; }
+#clear { flex: 0 0 auto !important; min-width: 150px !important; }
+#clear button, button#clear {
+  height: 54px; border-radius: 999px !important; background: #fff !important; color: #2f3fd0 !important;
+  border: 1.5px solid #6f86ff !important; font-weight: 600; font-size: 16px; box-shadow: 0 3px 10px rgba(80, 90, 200, .08) !important;
+}
+#clear img, #send img { height: 20px; width: 20px; }
+#inputbox { flex: 1 1 auto !important; min-width: 0 !important; padding: 0 !important; }
+#inputbox textarea, #inputbox input {
+  height: 54px !important; font-size: 17px !important; padding: 15px 20px !important; color: var(--ink) !important;
+  background: #fff !important; border: 1.5px solid #e1e5f8 !important; border-right: none !important;
+  border-radius: 18px 0 0 18px !important; box-shadow: 0 3px 12px rgba(80, 90, 200, .08) !important;
+}
+#inputbox label, #inputbox .wrap { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+#send { flex: 0 0 74px !important; min-width: 74px !important; margin-left: -14px; }
+#send button, button#send {
+  height: 54px; width: 74px; border-radius: 0 18px 18px 0 !important; border: none !important; font-size: 0;
+  background: linear-gradient(135deg, #6a4df0, #5237e0) !important; box-shadow: 0 6px 16px rgba(91, 75, 232, .35) !important;
+}
+
+/* ---------- responsive ---------- */
+/* Short laptop screens: tighten the sidebar so the robot, title, features and chips all fit without clipping. */
+@media (max-height: 820px) and (min-width: 901px) {
+  .sb { padding-top: 18px; }
+  .sb-hero svg { width: 108px; height: 108px; }
+  .sb-title { font-size: 24px; margin-top: 2px; }
+  .sb-rule { margin: 12px 0; }
+  .sb-features h3 { margin: 12px 0 6px; }
+  .sb-features li { margin: 8px 0; }
+  .sb-bottom { height: 84px; }
+  .sb-foot { bottom: 12px; }
+}
+@media (max-width: 900px) {
+  #sidebar { flex: 1 1 100% !important; max-width: none; }
+  .sb { min-height: 0; padding: 18px 18px 0; }
+  .sb-features, .sb-rule { display: none; }
+  .sb-hero svg { width: 96px; height: 96px; }
+  .sb-title { font-size: 22px; }
+  .sb-bottom { height: 70px; margin: 8px -18px 0; }
+  .sb-foot { bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .hd-wave { font-size: 34px; }
+  #clear { min-width: 56px !important; }
+  #clear button, button#clear { padding: 0 16px; }
+  #composer { gap: 8px !important; }
+}

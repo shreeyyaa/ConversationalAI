@@ -1,0 +1,28 @@
+# QLoRA fine-tuning of Qwen/Qwen3-4B-Instruct-2507 on Kaggle GPU (Python 3.12/3.13)
+#
+# torch is intentionally NOT listed: Kaggle provides a CUDA-enabled PyTorch.
+# The pins below require torch>=2.6 (trl, accelerate), which Kaggle's build satisfies.
+
+# Model loading, tokenizer, generation, Trainer base classes (Qwen3 supported)
+transformers==5.25.0
+
+# Fast tokenizer backend used by transformers (must be >=0.23.1,<0.24)
+tokenizers==0.23.3
+
+# LoRA adapters: train, save, load and merge
+peft==0.22.0
+
+# SFTTrainer for supervised fine-tuning
+trl==1.19.0
+
+# Device placement and mixed precision used by Trainer/TRL
+accelerate==1.16.0
+
+# 4-bit NF4 quantization of the base model (the "Q" in QLoRA)
+bitsandbytes==0.50.2
+
+# Dataset loading and preprocessing
+datasets==5.2.0
+
+# Web chat UI (app/app.py)
+gradio==6.33.0
